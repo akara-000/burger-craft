@@ -617,9 +617,231 @@
     color: #1c1917;
     box-shadow: 0 0 18px rgba(245, 166, 35, 0.45);
   }
+
+  /* Mobile Landscape Default Overlay */
+  #rotate-landscape-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at center, rgba(28, 22, 18, 0.96), rgba(14, 10, 8, 0.98));
+    color: #fff7ed;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    gap: 14px;
+    backdrop-filter: blur(8px);
+  }
+  #rotate-landscape-overlay .rot-icon {
+    font-size: 52px;
+    line-height: 1;
+    animation: cbRotHint 2.2s ease-in-out infinite;
+  }
+  @keyframes cbRotHint {
+    0%, 20% { transform: rotate(0deg); }
+    50%, 75% { transform: rotate(-90deg); }
+    100% { transform: rotate(0deg); }
+  }
+  #rotate-landscape-overlay h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: #fdba74;
+  }
+  #rotate-landscape-overlay p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(255, 247, 237, 0.85);
+    max-width: 290px;
+  }
+  #rotate-landscape-dismiss {
+    margin-top: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 247, 237, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 247, 237, 0.82);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  @media (orientation: portrait) and (max-width: 900px) and (pointer: coarse) {
+    #rotate-landscape-overlay:not(.dismissed) {
+      display: flex;
+    }
+  }
+  @media (orientation: landscape) and (max-height: 520px) {
+    #touch-controls { padding: 0 18px 8px; }
+    #hud-top { transform: scale(0.86); transform-origin: top left; }
+    #pc-shop-panel, #recipe-modal { max-height: 92vh; overflow-y: auto; }
+  }
+
+  /* Interactive Recipe Monitor Modal */
+  #recipe-monitor-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 950;
+    background: rgba(6, 10, 16, 0.72);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    backdrop-filter: blur(4px);
+  }
+  #recipe-monitor-modal.open { display: flex; }
+  .rm-box {
+    width: min(860px, 95vw);
+    max-height: min(88vh, 620px);
+    background: #0f172a;
+    border: 2px solid #38bdf8;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #f1f5f9;
+  }
+  .rm-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: #162235;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    gap: 10px;
+  }
+  .rm-head-left { display: flex; align-items: center; gap: 10px; }
+  .rm-title { font-size: 18px; font-weight: 800; color: #f8fafc; }
+  .rm-count {
+    font-size: 12px; font-weight: 700;
+    background: #0ea5e9; color: #04121f;
+    padding: 3px 10px; border-radius: 999px;
+  }
+  .rm-close {
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    color: #f8fafc;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rm-body {
+    display: grid;
+    grid-template-columns: 1.05fr 1.2fr;
+    gap: 0;
+    min-height: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+  .rm-list {
+    padding: 12px;
+    overflow-y: auto;
+    border-right: 1px solid rgba(148, 163, 184, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rm-cat {
+    font-size: 12px; font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: #09111a;
+  }
+  .rm-cat.burger { background: #fb923c; }
+  .rm-cat.side { background: #2dd4bf; }
+  .rm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .rm-item {
+    text-align: left;
+    background: #1e293b;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: #f1f5f9;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .rm-item:hover { background: #273549; border-color: #38bdf8; }
+  .rm-item.active { background: #0c4a6e; border-color: #38bdf8; }
+  .rm-item-name { font-size: 13px; font-weight: 800; display: block; }
+  .rm-item-price { font-size: 11px; color: #fde047; font-weight: 700; }
+  .rm-detail {
+    padding: 16px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rm-detail-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    padding-bottom: 8px;
+  }
+  .rm-detail-title { font-size: 20px; font-weight: 900; color: #f8fafc; }
+  .rm-detail-price { font-size: 16px; font-weight: 800; color: #fde047; }
+  .rm-steps {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .rm-steps li {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: rgba(30, 41, 59, 0.8);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 13px; line-height: 1.5;
+  }
+  .rm-num {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #38bdf8; color: #04121f;
+    font-weight: 900; font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .rm-empty {
+    color: #94a3b8; font-size: 14px;
+    padding: 36px 16px; text-align: center;
+  }
+  @media (max-width: 640px) {
+    .rm-body { grid-template-columns: 1fr; }
+    .rm-list { max-height: 40vh; border-right: none; border-bottom: 1px solid rgba(148,163,184,0.2); }
+  }
 </style>
 </head>
 <body>
+<div id="recipe-monitor-modal" role="dialog" aria-label="レシピモニター">
+  <div class="rm-box">
+    <div class="rm-head">
+      <div class="rm-head-left">
+        <span class="rm-title">レシピモニター</span>
+        <span class="rm-count" id="rm-count">作れるメニュー：0品</span>
+      </div>
+      <button type="button" class="rm-close" id="rm-close">閉じる</button>
+    </div>
+    <div class="rm-body">
+      <div class="rm-list" id="rm-list"></div>
+      <div class="rm-detail" id="rm-detail">
+        <div class="rm-empty">左の一覧から料理を選ぶと、詳しい作り方が表示されます。</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="rotate-landscape-overlay" role="dialog" aria-label="横向き推奨">
+  <div class="rot-icon">📱</div>
+  <h2>横向きにしてプレイ</h2>
+  <p>スマホでは横持ちがデフォルトです。端末を横向きに回転すると、厨房全体が見やすく操作しやすくなります。</p>
+  <button id="rotate-landscape-dismiss" type="button">縦のまま続ける</button>
+</div>
 <div id="game-container"></div>
 <div id="vignette"></div>
 <div id="crosshair"></div>
@@ -5490,7 +5712,144 @@
   calFace.userData.interact = { type: 'calendar' };
   calendarGroup.add(calFace);
   scene.add(calendarGroup);
-  // --- Weekly Performance Board (業績) right next to the Calendar ---
+
+  // --- Wall-Mounted Recipe Monitor on the unobstructed front pass header (never overlaps any expanded station) ---
+  const rpCanvas = createCanvas(960, 528);
+  const rpCtx = rpCanvas.getContext('2d');
+  const rpTex = new THREE.CanvasTexture(rpCanvas);
+  rpTex.encoding = THREE.sRGBEncoding;
+  rpTex.anisotropy = 8;
+
+  const recipePosterGroup = new THREE.Group();
+  recipePosterGroup.position.set(0.0, 3.16, roomD / 2 - 0.18);
+  recipePosterGroup.rotation.y = Math.PI;
+
+  // Rear wall mount bracket
+  const rpMount = new THREE.Mesh(
+    new THREE.BoxGeometry(0.68, 0.34, 0.08),
+    new THREE.MeshStandardMaterial({ color: 0x161b22, roughness: 0.55, metalness: 0.7 })
+  );
+  rpMount.position.set(0, 0, -0.05);
+  recipePosterGroup.add(rpMount);
+
+  // Sleek dark metallic monitor bezel
+  const rpBezel = new THREE.Mesh(
+    new THREE.BoxGeometry(2.14, 1.24, 0.06),
+    new THREE.MeshStandardMaterial({ color: 0x1f2630, roughness: 0.34, metalness: 0.55 })
+  );
+  rpBezel.castShadow = true;
+  rpBezel.receiveShadow = true;
+  recipePosterGroup.add(rpBezel);
+
+  // Subtle green power LED on bottom-right corner
+  const rpLed = new THREE.Mesh(
+    new THREE.BoxGeometry(0.045, 0.016, 0.008),
+    new THREE.MeshBasicMaterial({ color: 0x22c55e })
+  );
+  rpLed.position.set(0.95, -0.585, 0.032);
+  recipePosterGroup.add(rpLed);
+
+  // Backlit flat screen displaying currently craftable/unlocked recipes
+  const rpPaper = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.00, 1.10),
+    new THREE.MeshBasicMaterial({ map: rpTex })
+  );
+  rpPaper.position.set(0, 0.015, 0.033);
+  rpPaper.userData.interact = { type: 'recipe_poster' };
+  recipePosterGroup.add(rpPaper);
+
+  scene.add(recipePosterGroup);
+
+  function renderRecipePoster() {
+    const w = rpCanvas.width, h = rpCanvas.height;
+    // Sleek dark kitchen display background
+    const bg = rpCtx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#101824');
+    bg.addColorStop(1, '#0b111a');
+    rpCtx.fillStyle = bg;
+    rpCtx.fillRect(0, 0, w, h);
+
+    // Subtle outer border glow
+    rpCtx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+    rpCtx.lineWidth = 3;
+    rpCtx.strokeRect(8, 8, w - 16, h - 16);
+
+    const unlocked = (typeof getUnlockedRecipes === 'function') ? getUnlockedRecipes() : (typeof RECIPES !== 'undefined' ? RECIPES : []);
+    const isBurger = r => r.id.includes('burger') || r.id === 'cheese_burger' || r.id === 'classic_burger';
+    const leftList = unlocked.filter(isBurger);
+    const rightList = unlocked.filter(r => !isBurger(r));
+
+    // Top header bar
+    rpCtx.fillStyle = '#182436';
+    rpCtx.fillRect(10, 10, w - 20, 58);
+    rpCtx.fillStyle = '#f8fafc';
+    rpCtx.font = '800 28px "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif';
+    rpCtx.textAlign = 'left';
+    rpCtx.textBaseline = 'middle';
+    rpCtx.fillText('レシピモニター', 28, 39);
+
+    // Pill badge showing live unlocked count
+    const badgeTxt = `現在 作れるメニュー：${unlocked.length}品`;
+    rpCtx.font = '700 16px "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif';
+    const bw = rpCtx.measureText(badgeTxt).width + 28;
+    rpCtx.fillStyle = '#0ea5e9';
+    rpCtx.fillRect(w - bw - 26, 22, bw, 34);
+    rpCtx.fillStyle = '#04121f';
+    rpCtx.textAlign = 'center';
+    rpCtx.fillText(badgeTxt, w - bw / 2 - 26, 39);
+
+    const drawCol = (items, x0, colW, title, accent) => {
+      rpCtx.fillStyle = accent;
+      rpCtx.fillRect(x0, 82, colW, 30);
+      rpCtx.fillStyle = '#09111a';
+      rpCtx.font = '800 16px "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif';
+      rpCtx.textAlign = 'left';
+      rpCtx.fillText(`${title}（${items.length}）`, x0 + 12, 97);
+
+      const areaH = 368;
+      const rows = Math.max(1, Math.min(items.length, 8));
+      const rowH = Math.min(54, Math.floor(areaH / rows));
+      items.slice(0, 8).forEach((r, idx) => {
+        const y = 120 + idx * rowH;
+        rpCtx.fillStyle = idx % 2 === 0 ? 'rgba(30, 41, 59, 0.85)' : 'rgba(15, 23, 42, 0.85)';
+        rpCtx.fillRect(x0, y, colW, rowH - 5);
+        rpCtx.fillStyle = accent;
+        rpCtx.fillRect(x0, y, 4, rowH - 5);
+
+        rpCtx.fillStyle = '#f1f5f9';
+        rpCtx.font = '800 16px "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif';
+        rpCtx.textAlign = 'left';
+        rpCtx.fillText(r.name, x0 + 14, y + Math.min(18, rowH * 0.36));
+
+        rpCtx.fillStyle = '#fde047';
+        rpCtx.font = '700 14px "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif';
+        rpCtx.textAlign = 'right';
+        rpCtx.fillText(`¥${r.price}`, x0 + colW - 12, y + Math.min(18, rowH * 0.36));
+
+        rpCtx.fillStyle = '#94a3b8';
+        rpCtx.font = '600 12px "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif';
+        rpCtx.textAlign = 'left';
+        const stepTxt = (r.steps || '').length > 32 ? r.steps.slice(0, 32) + '…' : (r.steps || '');
+        rpCtx.fillText(stepTxt, x0 + 14, y + Math.min(37, rowH * 0.72));
+      });
+    };
+
+    drawCol(leftList, 24, 444, 'バーガー類', '#fb923c');
+    drawCol(rightList, 492, 444, 'サイド・ドリンク・甘味', '#2dd4bf');
+
+    // Bottom status bar
+    rpCtx.fillStyle = '#182436';
+    rpCtx.fillRect(10, h - 42, w - 20, 32);
+    rpCtx.fillStyle = '#94a3b8';
+    rpCtx.font = '700 13px "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif';
+    rpCtx.textAlign = 'center';
+    rpCtx.fillText('モニターをクリックして料理を選ぶと、詳しい手順が表示されます', w / 2, h - 26);
+
+    rpTex.needsUpdate = true;
+  }
+  renderRecipePoster();
+
+    // --- Weekly Performance Board (業績) right next to the Calendar ---
   const weeklyPerfGroup = new THREE.Group();
   weeklyPerfGroup.position.set(6.25, 2.32, -roomD / 2 + 0.17);
   const wpFrame = new THREE.Mesh(new THREE.BoxGeometry(1.56, 1.06, 0.04), new THREE.MeshStandardMaterial({ color: 0x3b2a1a, roughness: 0.6 }));
@@ -6761,6 +7120,7 @@
     if (typeof diningPartSouth !== 'undefined') {
       diningPartSouth.visible = !u.table56;
     }
+    if (typeof renderRecipePoster === 'function') renderRecipePoster();
     // Update pantry prompt dynamically
     const pSt = stations.find(s => s.id === 'pantry');
     if (pSt) {
@@ -7248,6 +7608,72 @@
   }
   document.getElementById('rec-close').addEventListener('click', closeRecipeModal);
 
+  let recipeMonitorOpen = false;
+  let rmSelectedId = null;
+  function renderRecipeMonitorDetail(dish) {
+    const det = document.getElementById('rm-detail');
+    if (!det) return;
+    if (!dish) {
+      det.innerHTML = '<div class="rm-empty">一覧から料理を選ぶと、詳しい作り方が表示されます。</div>';
+      return;
+    }
+    const steps = (typeof RECIPE_DETAILS !== 'undefined' && RECIPE_DETAILS[dish.id]) ? RECIPE_DETAILS[dish.id] : [dish.steps || '手順情報なし'];
+    det.innerHTML = `
+      <div class="rm-detail-head">
+        <span class="rm-detail-title">${dish.name}</span>
+        <span class="rm-detail-price">¥${dish.price}</span>
+      </div>
+      <ol class="rm-steps">
+        ${steps.map((txt, idx) => `<li><span class="rm-num">${idx + 1}</span><span>${txt}</span></li>`).join('')}
+      </ol>`;
+  }
+  function openRecipeMonitorModal() {
+    const modal = document.getElementById('recipe-monitor-modal');
+    const listEl = document.getElementById('rm-list');
+    const cntEl = document.getElementById('rm-count');
+    if (!modal || !listEl) return;
+    recipeMonitorOpen = true;
+    if (document.pointerLockElement) { try { document.exitPointerLock(); } catch (e) {} }
+    const unlocked = (typeof getUnlockedRecipes === 'function') ? getUnlockedRecipes() : RECIPES;
+    if (cntEl) cntEl.textContent = `作れるメニュー：${unlocked.length}品`;
+    const isBurger = r => r.id.includes('burger') || r.id === 'cheese_burger' || r.id === 'classic_burger';
+    const burgers = unlocked.filter(isBurger);
+    const sides = unlocked.filter(r => !isBurger(r));
+    if (!rmSelectedId || !unlocked.some(r => r.id === rmSelectedId)) {
+      rmSelectedId = unlocked[0] ? unlocked[0].id : null;
+    }
+    const makeGrid = arr => `<div class="rm-grid">${arr.map(r =>
+      `<button type="button" class="rm-item${r.id === rmSelectedId ? ' active' : ''}" data-rm-id="${r.id}">
+        <span class="rm-item-name">${r.name}</span>
+        <span class="rm-item-price">¥${r.price}</span>
+      </button>`
+    ).join('')}</div>`;
+    listEl.innerHTML =
+      `<div class="rm-cat burger">バーガー類（${burgers.length}）</div>${makeGrid(burgers)}` +
+      `<div class="rm-cat side">サイド・ドリンク・甘味（${sides.length}）</div>${makeGrid(sides)}`;
+    listEl.querySelectorAll('.rm-item[data-rm-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        rmSelectedId = btn.dataset.rmId;
+        listEl.querySelectorAll('.rm-item').forEach(b => b.classList.toggle('active', b === btn));
+        const chosen = unlocked.find(r => r.id === rmSelectedId);
+        renderRecipeMonitorDetail(chosen);
+        audio.playPickup();
+      });
+    });
+    renderRecipeMonitorDetail(unlocked.find(r => r.id === rmSelectedId) || null);
+    modal.classList.add('open');
+    audio.playPickup();
+  }
+  function closeRecipeMonitorModal() {
+    recipeMonitorOpen = false;
+    const modal = document.getElementById('recipe-monitor-modal');
+    if (modal) modal.classList.remove('open');
+  }
+  const _rmCloseBtn = document.getElementById('rm-close');
+  if (_rmCloseBtn) _rmCloseBtn.addEventListener('click', closeRecipeMonitorModal);
+  const _rmOverlay = document.getElementById('recipe-monitor-modal');
+  if (_rmOverlay) _rmOverlay.addEventListener('click', e => { if (e.target === _rmOverlay) closeRecipeMonitorModal(); });
+
   function closePicker() {
     pickerOpen = false; ui.picker.style.display = 'none';
   }
@@ -7706,6 +8132,7 @@
     diningTables.forEach(dtb => { if (dtb.group) dtb.group.children.forEach(c => set.add(c)); });
     set.add(mScreen);
     set.add(calFace);
+    set.add(rpPaper);
     cachedStaticRaycastTargets = Array.from(set);
     return cachedStaticRaycastTargets;
   }
@@ -7713,7 +8140,7 @@
   let raycastTimer = 0;
   const _rayCenterOrigin = new THREE.Vector2(0, 0);
   function updateRaycastTarget(force = false) {
-    if ((gameState !== 'playing' && gameState !== 'prep') || isPaused || pickerOpen || recipeOpen || (typeof pcShopOpen !== 'undefined' && pcShopOpen)) {
+    if ((gameState !== 'playing' && gameState !== 'prep') || isPaused || pickerOpen || recipeOpen || (typeof recipeMonitorOpen !== 'undefined' && recipeMonitorOpen) || (typeof pcShopOpen !== 'undefined' && pcShopOpen)) {
       activeTarget = null; setHighlight(null);
       ui.prompt.style.display = 'none';
       ui.crosshair.classList.remove('active');
@@ -7822,6 +8249,10 @@
         found = { kind: 'asm_monitor', action, mesh: mon.bezel, label: lbl };
         break;
       }
+      if (inter.type === 'recipe_poster') {
+        found = { kind: 'recipe_poster', mesh: rpPaper, label: 'レシピモニターを使う（料理を選んで確認）' };
+        break;
+      }
       if (inter.type === 'calendar') {
         const holNames = [0,1,2,3,4].filter(i => weekHolidays[i]).map(i => DAY_NAMES[i]);
         const holStr = holNames.length ? `祝日：${holNames.join('・')}曜` : '今週の平日祝日：なし';
@@ -7920,6 +8351,10 @@
     if (net.active) netBroadcast({ type: 'action', id: net.myId });
     if ((gameState !== 'playing' && gameState !== 'prep') || isPaused || pickerOpen) return;
     if (!activeTarget) return;
+    if (activeTarget.kind === 'recipe_poster') {
+      if (typeof openRecipeMonitorModal === 'function') openRecipeMonitorModal();
+      return;
+    }
     if (activeTarget.kind === 'calendar') {
       const holNames = [0,1,2,3,4].filter(i => weekHolidays[i]).map(i => DAY_NAMES[i]);
       const holMsg = holNames.length ? `今週の祝日は ${holNames.join('・')}曜日（混雑します！）` : '今週は平日の祝日はありません（土日のみ混雑）';
@@ -8134,6 +8569,7 @@
     keys[k] = true;
     if (k === 'escape') {
       if (typeof pcShopOpen !== 'undefined' && pcShopOpen && typeof closePcShopModal === 'function') { closePcShopModal(); return; }
+      if (typeof recipeMonitorOpen !== 'undefined' && recipeMonitorOpen) { closeRecipeMonitorModal(); return; }
       if (recipeOpen) { closeRecipeModal(); return; }
       if (pickerOpen) { closePicker(); return; }
       if (gameState === 'playing' || gameState === 'prep') { toggleEscMenu(); return; }
@@ -8699,7 +9135,36 @@
     showToast('「CLOSE」の札をクリックして「OPEN」にひっくり返すと営業開始！', 'info');
     if (cameraMode === 'fp') tryPointerLock();
   }
-  document.getElementById('btn-start').addEventListener('click', startGame);
+  function tryLockLandscape() {
+    const isCoarse = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+    if (!isCoarse) return;
+    try {
+      if (screen && screen.orientation && typeof screen.orientation.lock === 'function') {
+        const res = screen.orientation.lock('landscape');
+        if (res && typeof res.catch === 'function') res.catch(() => {});
+      }
+    } catch (e) {}
+  }
+  const _rotDismissBtn = document.getElementById('rotate-landscape-dismiss');
+  if (_rotDismissBtn) {
+    _rotDismissBtn.addEventListener('click', () => {
+      const ov = document.getElementById('rotate-landscape-overlay');
+      if (ov) ov.classList.add('dismissed');
+    });
+  }
+  window.addEventListener('orientationchange', () => {
+    setTimeout(() => {
+      if (typeof renderer !== 'undefined' && typeof camera !== 'undefined') {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      }
+    }, 150);
+  });
+  document.getElementById('btn-start').addEventListener('click', () => {
+    tryLockLandscape();
+    startGame();
+  });
   document.getElementById('btn-restart').addEventListener('click', () => {
     dayIndex = (dayIndex + 1) % 7;
     if (dayIndex === 0) {
@@ -8814,6 +9279,7 @@
 
   function endGame() {
     gameState = 'ended'; closePicker();
+    if (typeof closeRecipeMonitorModal === 'function' && typeof recipeMonitorOpen !== 'undefined' && recipeMonitorOpen) closeRecipeMonitorModal();
     if (typeof closeRecipeModal === 'function' && recipeOpen) closeRecipeModal();
     if (typeof closePcShopModal === 'function' && typeof pcShopOpen !== 'undefined' && pcShopOpen) closePcShopModal();
     totalMoney += Math.max(0, Math.round(score));
