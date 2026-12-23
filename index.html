@@ -7,6 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="format-detection" content="telephone=no" />
+<meta name="apple-mobile-web-app-title" content="クラフトバーガー厨房" />
+<meta name="theme-color" content="#101824" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23101824'/%3E%3Cpath d='M24 58c0-22 18-34 40-34s40 12 40 34H24z' fill='%23e59a47'/%3E%3Crect x='20' y='62' width='88' height='12' rx='6' fill='%2322c55e'/%3E%3Crect x='22' y='74' width='84' height='14' rx='7' fill='%236b3e26'/%3E%3Crect x='24' y='88' width='80' height='14' rx='7' fill='%23d98937'/%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23101824'/%3E%3Cpath d='M24 58c0-22 18-34 40-34s40 12 40 34H24z' fill='%23e59a47'/%3E%3Crect x='20' y='62' width='88' height='12' rx='6' fill='%2322c55e'/%3E%3Crect x='22' y='74' width='84' height='14' rx='7' fill='%236b3e26'/%3E%3Crect x='24' y='88' width='80' height='14' rx='7' fill='%23d98937'/%3E%3C/svg%3E" />
 <title>クラフトバーガー厨房 — 3Dハンバーガーショップ</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
@@ -9135,15 +9139,33 @@
     showToast('「CLOSE」の札をクリックして「OPEN」にひっくり返すと営業開始！', 'info');
     if (cameraMode === 'fp') tryPointerLock();
   }
-  function tryLockLandscape() {
-    const isCoarse = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-    if (!isCoarse) return;
+  function isMobileTouchDevice() {
+    return (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  }
+  function lockOrientationLandscapeOnly() {
     try {
       if (screen && screen.orientation && typeof screen.orientation.lock === 'function') {
         const res = screen.orientation.lock('landscape');
         if (res && typeof res.catch === 'function') res.catch(() => {});
       }
     } catch (e) {}
+  }
+  function tryLockLandscape() {
+    if (!isMobileTouchDevice()) return;
+    const el = document.documentElement;
+    const reqFs = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (reqFs && !document.fullscreenElement && !document.webkitFullscreenElement) {
+      try {
+        const fsRes = reqFs.call(el);
+        if (fsRes && typeof fsRes.then === 'function') {
+          fsRes.then(lockOrientationLandscapeOnly).catch(lockOrientationLandscapeOnly);
+        } else {
+          lockOrientationLandscapeOnly();
+        }
+        return;
+      } catch (e) {}
+    }
+    lockOrientationLandscapeOnly();
   }
   const _rotDismissBtn = document.getElementById('rotate-landscape-dismiss');
   if (_rotDismissBtn) {
@@ -11047,7 +11069,17 @@
       }
     });
     document.addEventListener('fullscreenchange', () => {
-      btnFullscreen.textContent = document.fullscreenElement ? '✕ 全画面解除' : '⛶ 全画面表示';
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      btnFullscreen.textContent = isFs ? '✕ 全画面解除' : '⛶ 全画面表示';
+      if (isFs && isMobileTouchDevice()) {
+        lockOrientationLandscapeOnly();
+      } else if (!isFs) {
+        try {
+          if (screen && screen.orientation && typeof screen.orientation.unlock === 'function') {
+            screen.orientation.unlock();
+          }
+        } catch (e) {}
+      }
     });
   }
   document.getElementById('btn-room-gen').addEventListener('click', () => {
